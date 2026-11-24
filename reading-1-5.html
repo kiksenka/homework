@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenny · 1.5 Reading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14233a;--mut:#6b7a8d;--blue:#0f6db8;--blue-l:#e8f2fb;--or:#e8780a;--line:#e2e9f2;--green:#1f9d63;--red:#d64045;--bg:#f5f8fc}
+button,select,textarea{font-family:inherit}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45}
+.wrap{max-width:620px;margin:0 auto;padding:0 12px 48px}
+
+.top{display:flex;align-items:center;gap:10px;padding:16px 4px 10px}
+.top b{background:var(--or);color:#fff;border-radius:10px;padding:2px 10px;font-weight:800;font-size:18px}
+.top span{font-weight:800;font-size:20px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 14px}
+#text h1{margin:0 0 4px;font-size:22px;line-height:1.15;color:var(--blue);font-weight:800}
+.qq{margin-top:16px}
+.qq h3{margin:0 0 8px;font-size:16px;font-weight:700;display:flex;gap:10px}
+.qq h3 i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:14px;line-height:26px;text-align:center;font-style:normal}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font-weight:600;font-size:15.5px;line-height:1.3;color:var(--ink);cursor:pointer}
+.opt b{flex:0 0 22px;color:var(--blue);font-weight:800}
+.opt.sel{background:var(--blue-l);border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.keyh{margin:20px 0 6px;font-weight:800;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.key{display:grid;gap:7px}
+.key div{background:var(--bg);border:1.5px solid transparent;border-radius:14px;padding:9px 12px;font-size:14.5px}
+.key b{color:var(--blue);margin-right:6px}
+.key div.me{background:#fff4e6;border-color:var(--or)}
+.key div.me b{color:var(--or)}
+
+.tabs{position:sticky;top:0;z-index:20;margin:14px -12px 0;padding:8px 12px;background:rgba(245,248,252,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:46px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:16px;padding:0 12px;position:relative;cursor:pointer}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.done::after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--bg)}
+.tab.lock{color:#a7b3c2}
+
+.panel{scroll-margin-top:68px;margin-top:12px}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ph .nb{flex:0 0 30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;line-height:30px;text-align:center}
+.ph p{margin:0;font-weight:700;line-height:1.3}
+.ph small{display:block;font-weight:500;color:var(--mut);font-size:14px}
+.item{padding:13px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.t{margin-bottom:8px}
+.t.n0{margin-bottom:6px}
+.no{display:inline-block;min-width:20px;color:var(--mut);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700;font-size:15.5px;cursor:pointer}
+.chip.sel{background:var(--blue-l);border-color:var(--blue);color:var(--blue)}
+.chip.ok{background:var(--green);border-color:var(--green);color:#fff}
+.chip.bad{background:var(--red);border-color:var(--red);color:#fff}
+.chip.want{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+select.gap{font-weight:700;font-size:15.5px;border:1.5px dashed #b7c4d4;border-radius:10px;padding:5px 2px;background:#fff;color:var(--ink);min-width:104px;max-width:100%;margin:2px 0}
+select.gap.has{border-style:solid;border-color:var(--blue);background-color:var(--blue-l);color:var(--blue)}
+select.gap.ok{background-color:#e3f6ec;border-color:var(--green);color:#15764a}
+select.gap.bad{background-color:#fde8e9;border-color:var(--red);color:#b02a2f}
+.fix{margin-left:6px;font-weight:800;color:#15764a;font-size:14.5px}
+.cm{background:var(--bg);border-radius:14px;padding:10px 12px}
+.cm .who{font-weight:800;color:var(--blue);font-size:14px;margin-bottom:2px}
+.note{background:#fff4e6;border-radius:12px;padding:9px 12px;font-weight:700;font-size:14.5px;margin:6px 0}
+.note a{color:var(--or);text-decoration:underline;cursor:pointer}
+.hint{font-size:13px;color:var(--red);font-weight:700;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:800;font-size:16px;cursor:pointer;background:var(--blue-l);color:var(--blue);min-height:48px}
+.btn.main{background:var(--ink);color:#fff}
+.btn.big{width:100%}
+.btn:disabled{opacity:.4}
+
+.center{text-align:center}
+.ring{width:160px;height:160px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center}
+.ring div{width:128px;height:128px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:38px;line-height:1;font-weight:800}
+.ring small{font-weight:700;color:var(--mut)}
+.msg{font-size:20px;font-weight:800;margin:0 0 8px}
+.rows{display:grid;gap:7px;text-align:left;margin:12px 0}
+.row{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:9px 12px}
+.row .nb2{flex:0 0 28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;line-height:28px;text-align:center;font-size:14px}
+.row .nm{flex:1;color:var(--mut);font-weight:700;font-size:14px}
+.row .pt{font-weight:800}
+.row button{border:0;background:#fff;color:var(--blue);border-radius:10px;padding:7px 11px;font-weight:800;font-size:13px;cursor:pointer}
+.warn{background:#fff4e6;border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:700}
+.copybox{margin-top:10px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-weight:600;font-size:14px;line-height:1.4;color:var(--ink);background:var(--bg);min-height:100px}
+.lockbig{font-size:40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#intro{position:fixed;inset:0;z-index:100;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;transition:opacity .35s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro .in{max-width:420px}
+#intro h2{margin:0 0 18px;font-size:34px;line-height:1.1;font-weight:800}
+#intro p{margin:0 0 14px;font-size:19px;line-height:1.45;font-weight:600}
+#intro .btn{margin-top:14px;background:#fff;color:var(--blue);width:100%;font-size:18px;min-height:54px}
+.gone{display:none!important}
+.resbox{margin-top:16px;background:#fff4e6;border:1.5px solid var(--or);border-radius:16px;padding:14px}
+.resbox small{display:block;font-weight:700;color:var(--mut);font-size:13px}
+.resbox b{display:block;font-size:24px;color:var(--or);margin:2px 0 4px}
+.resbox .btn{margin-top:12px;width:100%;display:flex;justify-content:center;align-items:center;gap:8px}
+.w{border-bottom:1.5px dotted currentColor;cursor:help}
+#tip{position:fixed;z-index:60;background:var(--ink);color:#fff;padding:6px 11px;border-radius:10px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;max-width:70vw;transition:opacity .15s}
+#tip.on{opacity:1}
+.blank{display:inline-block;min-width:92px;height:32px;vertical-align:middle;border:1.5px dashed #b7c4d4;border-radius:9px;margin:0 3px;padding:0 10px;line-height:29px;text-align:center;font-weight:700;color:var(--blue)}
+.blank.f{border-style:solid;border-color:var(--blue);background:var(--blue-l)}
+.blank.ok{border-style:solid;border-color:var(--green);background:#e3f6ec;color:#15764a}
+.blank.bad{border-style:solid;border-color:var(--red);background:#fde8e9;color:#b02a2f}
+select.gap,select.gap.has,select.gap.ok,select.gap.bad{background-repeat:no-repeat;background-position:right 9px center;background-size:14px 14px}
+select.gap{-webkit-appearance:none;appearance:none;padding:5px 30px 5px 10px;min-width:116px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230f6db8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9l7 7 7-7'/></svg>");background-repeat:no-repeat;background-position:right 9px center}
+select.gap.ok{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2315764a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9l7 7 7-7'/></svg>")}
+select.gap.bad{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b02a2f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 9l7 7 7-7'/></svg>")}
+.nav .btn{min-width:104px;display:flex;justify-content:center;align-items:center}
+.ar{width:28px;height:28px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px}
+.chip.used{opacity:.3}
+.blank{background:#fff;font-size:15.5px;cursor:pointer}
+.blank.f{background:var(--blue-l)}
+.blank.ok{background:#e3f6ec}.blank.bad{background:#fde8e9}
+.blank.bad{text-decoration:line-through}
+.blank.active{border-style:solid;border-color:var(--or);box-shadow:0 0 0 3px #ffe3c4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>1.5</b><span>Reading</span></div>
+
+  <section class="card" id="text">
+    <h1>Do my <span class="w" data-ru="характер, личность">personality</span> quiz!</h1>
+    <div id="quiz"></div>
+    <div class="keyh">Results</div>
+    <div class="key" id="key"></div>
+    <div id="after"></div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main class="card panel" id="panel"></main>
+</div>
+<div id="tip"></div>
+<div id="intro"><div class="in">
+  <h2>Hi, Jenny!</h2>
+  <p>Сегодня мы тренируем reading.</p>
+  <p>Сначала пройди quiz и узнай: ты bossy или easy-going?</p>
+  <p>Потом выполни задания по нему. Они покажут, насколько хорошо ты понимаешь текст.</p>
+  <button class="btn" id="introok">OK</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const W=['bossy','easy-going','messy','loud','organised','patient','tidy'];
+const QUIZ=[
+ {q:'Your friend wants to see a cartoon at the cinema on Monday. You:',o:['go and have fun.','do your homework first and then go.','don’t go because you don’t like cartoons.']},
+ {q:'Your mum asks you to tidy your room. You:',o:['tidy it and listen to music.','don’t tidy it. It’s always tidy!','don’t tidy it. You like it messy.']},
+ {q:'You are at a café. Your friends are late. You:',o:['wait and play games on your phone.','send them lots of texts.','don’t wait and ask for a lemonade.']},
+ {q:'You want to listen to music. You:',o:['play it on speakers and dance around the room.','listen on headphones in your bedroom.','listen in the kitchen and tell your family to listen too.']}
+];
+const RES=[
+ 'You are easy-going and patient. Sometimes you are loud!',
+ 'You are organised and tidy. You are usually easy-going.',
+ 'You are bossy and a bit messy. You like having fun.'
+];
+const L=['A','B','C'];
+const DICT={'speakers':'колонки','headphones':'наушники','cartoon':'мультфильм','cartoons':'мультфильмы','chores':'домашние дела','noise':'шум','uploads':'загружает','put away':'убирают на место','mostly':'в основном','your result':'твой результат'};
+const RX=new RegExp('\\b('+Object.keys(DICT).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
+const tr=h=>h.replace(RX,m=>`<span class="w" data-ru="${DICT[m.toLowerCase()]}">${m}</span>`);
+const gap=(a,b,w)=>({k:'gap',pre:a,post:b,opts:W,c:W.indexOf(w)});
+const ch=(t,opts,c,x)=>Object.assign({k:'chips',t,opts,c},x||{});
+const TF=['True','False'], ABC=['Mostly A','Mostly B','Mostly C'];
+
+const T={
+ words:{n:1,ru:'Выбери правильное слово.',ins:'Choose the correct word.',items:[
+   gap('The kids make a lot of noise. They are ','.','loud'),
+   gap('I’m ','. There are clothes on the floor and books on the bed.','messy'),
+   gap('The teacher is ','. He waits for all the students to finish.','patient'),
+   gap('Dad is ','. He uploads his photos to his tablet every day.','organised'),
+   gap('Aunt Jane is an ',' person. She doesn’t tell us what to do or when to do it.','easy-going'),
+   gap('The twins always put away their clothes and toys. They’re ',' children.','tidy')
+ ]},
+ phr:{n:2,ru:'Закончи фразы из квиза.',ins:'Complete the phrases from the quiz.',items:[
+   ch('tidy your ____',['room','phone','cartoon'],0),
+   ch('play games on your ____',['kitchen','phone','bedroom'],1),
+   ch('listen on ____',['headphones','lemonade','cartoons'],0),
+   ch('ask for a ____',['lemonade','homework','speaker'],0),
+   ch('see a cartoon at the ____',['café','cinema','kitchen'],1)
+ ]},
+ tf:{n:3,ru:'Верно или неверно?',ins:'True or False?',items:[
+   ch('Question 1 is about seeing a film.',TF,0),
+   ch('Question 2 is about chores.',TF,0),
+   ch('Question 3 is about shopping.',TF,1),
+   ch('In question 3, two answers are about phones.',TF,0),
+   ch('There are four results.',TF,1)
+ ]},
+ who:{n:4,ru:'Какой это результат?',ins:'Which result is it?',items:[
+   ch('Ben tells his friends what to do. His room is messy, but he has fun.',ABC,2),
+   ch('Mia is organised. Her room is always tidy. She listens to music on headphones.',ABC,1),
+   ch('Sam is patient and easy-going. Sometimes he is loud.',ABC,0)
+ ]},
+ cm:{n:5,ru:'Выбери правильное слово.',ins:'Choose the correct word.',items:[
+   ch('<div class="cm"><div class="who">Dave</div>I ____ your quiz! It’s great! I am mostly C and yes, I am bossy.</div>',['love','hate'],0,{raw:true}),
+   ch('<div class="cm"><div class="who">Charlie</div>I ____ with your quiz! It isn’t right. I am mostly A. But I’m not loud! I’m quiet!</div>',['agree','don’t agree'],1,{raw:true}),
+   ch('<div class="cm"><div class="who">Anita</div>I ____ with everything! I am mostly B and it’s true, I am tidy and easy-going.</div>',['agree','don’t agree'],0,{raw:true})
+ ]},
+ my:{n:6,ru:'Допиши свой комментарий.',ins:'Complete your comment.',items:[
+   ch('I ____ with the quiz.',['agree','don’t agree'],null,{n0:true}),
+   ch('The quiz ____',['is right','isn’t right'],null,{n0:true}),
+   ch('I am mostly ____',['A','B','C'],null,{n0:true})
+ ]}
+};
+const IDS=Object.keys(T);
+
+const KEY='jenny-1-5-reading-v6';
+let S=null; try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(!S||!S.a)S={a:{},q:[null,null,null,null],fin:false};
+if(!Array.isArray(S.q)||S.q.length!==4)S.q=[null,null,null,null];
+IDS.forEach(id=>{if(!Array.isArray(S.a[id])||S.a[id].length!==T[id].items.length)S.a[id]=T[id].items.map(()=>null)});
+let cur=IDS[0],activeBlank=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const quizDone=()=>S.q.every(v=>v!==null);
+const done=id=>S.a[id].every(v=>v!==null);
+const allDone=()=>quizDone()&&IDS.every(done);
+function tops(){
+  if(!quizDone())return [];
+  const c=[0,0,0]; S.q.forEach(v=>c[v]++); const m=Math.max(...c);
+  return c.map((n,i)=>n===m?i:-1).filter(i=>i>=0);
+}
+function wantOf(id,i){ if(id==='my')return i===2?tops():null; return [T[id].items[i].c]; }
+function okOf(id,i){
+  const v=S.a[id][i]; if(v===null)return null;
+  if(id==='my'){ if(i<2)return S.a.my[0]===S.a.my[1]; return tops().includes(v); }
+  return v===T[id].items[i].c;
+}
+function score(id){
+  if(id==='my'){const a=S.a.my;return [(a[0]!==null&&a[0]===a[1]?1:0)+(a[2]!==null&&tops().includes(a[2])?1:0),2]}
+  let p=0;T[id].items.forEach((it,i)=>{if(S.a[id][i]===it.c)p++});return [p,T[id].items.length];
+}
+function total(){let p=0,m=0;IDS.forEach(id=>{const s=score(id);p+=s[0];m+=s[1]});return [p,m]}
+
+/* quiz card */
+function renderQuiz(){
+  document.getElementById('quiz').innerHTML=QUIZ.map((x,i)=>
+   `<div class="qq"><h3><i>${i+1}</i><span>${tr(x.q)}</span></h3><div class="opts">${x.o.map((o,j)=>`<button class="opt${S.q[i]===j?' sel':''}" data-qi="${i}" data-qo="${j}" ${S.fin?'disabled':''}><b>${L[j]}</b><span>${tr(o)}</span></button>`).join('')}</div></div>`).join('');
+  const tp=tops();
+  const af=document.getElementById('after');
+  af.innerHTML=quizDone()?`<div class="resbox"><small>${tr('Your result')}</small><b>${tr(tp.map(x=>'Mostly '+L[x]).join(' + '))}</b>${tp.map(x=>RES[x]).join('<br>')}${S.go?'':'<button class="btn main" id="gobtn">Next <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>'}</div>`:'';
+  document.getElementById('key').innerHTML=RES.map((r,i)=>`<div class="${tp.includes(i)?'me':''}"><b>${tr('Mostly '+L[i])}</b>${tr(r)}</div>`).join('');
+}
+document.getElementById('quiz').addEventListener('click',e=>{
+  const b=e.target.closest('[data-qi]'); if(e.target.closest('.w')||!b||S.fin)return;
+  S.q[+b.dataset.qi]=+b.dataset.qo; save(); renderQuiz(); renderTabs(); renderProg();
+  if(quizDone()&&!renderQuiz.t){renderQuiz.t=1;document.getElementById('after').scrollIntoView({behavior:'smooth',block:'center'})}
+  if(cur==='my')renderPanel();
+});
+
+/* tabs / progress */
+const $tabs=document.getElementById('tabs'),$panel=document.getElementById('panel');
+function renderTabs(){
+  let h=`<button class="tab${quizDone()?' done':''}" data-go="text">Quiz</button>`;
+  IDS.forEach(id=>{h+=`<button class="tab${cur===id?' on':''}${done(id)?' done':''}" data-go="${id}">${S.fin?score(id)[0]+'/'+score(id)[1]:T[id].n}</button>`});
+  const ok=allDone();
+  h+=`<button class="tab${cur==='res'?' on':''}${ok?'':' lock'}${S.fin?' done':''}" data-go="res">${ok?'🏁':'🔒'}</button>`;
+  $tabs.innerHTML=h;
+  const on=$tabs.querySelector('.tab.on'); if(on)$tabs.scrollTo({left:on.offsetLeft-$tabs.clientWidth/2+on.offsetWidth/2});
+}
+function renderProg(){}
+
+/* task panel */
+function chipsHtml(id,i,it){
+  const v=S.a[id][i],want=S.fin?wantOf(id,i):null,ok=S.fin?okOf(id,i):null;
+  return `<div class="chips">`+it.opts.map((o,j)=>{
+    let c='chip';
+    if(v===j)c+=S.fin&&ok!==null?(ok?' ok':' bad'):' sel';
+    else if(S.fin&&want&&want.includes(j)&&ok===false)c+=' want';
+    return `<button class="${c}" data-i="${i}" data-o="${j}">${o}</button>`;
+  }).join('')+`</div>`;
+}
+function hintMy(i){
+  if(i===2)return '';
+  return `<div class="hint">“agree” goes with “is right”, “don’t agree” goes with “isn’t right”.</div>`;
+}
+function blankify(h,id,i,it){
+  if(!h.includes('@@B@@'))return h;
+  const v=S.a[id][i],ok=S.fin?okOf(id,i):null;
+  return h.replace('@@B@@',`<span class="blank${v!==null?' f':''}${ok===true?' ok':''}${ok===false?' bad':''}">${v!==null?it.opts[v]:'&nbsp;'}</span>`);
+}
+function renderTask(id){
+  const t=T[id];
+  let h=`<div class="ph"><span class="nb">${t.n}</span><p><span class="w" data-ru="${t.ru}">${t.ins}</span></p></div>`;
+  if(id==='my'&&!quizDone())h+=`<div class="note">Do the quiz first. <a data-go="text">↑ Go to quiz</a></div>`;
+  if(id==='words'&&!S.fin)h+=`<div class="bank">${W.map((w,j)=>`<button class="chip${S.a.words.includes(j)?' used':''}" data-w="${j}">${w}</button>`).join('')}</div>`;
+  t.items.forEach((it,i)=>{
+    const v=S.a[id][i];
+    if(it.k==='gap'){
+      const ok=S.fin?okOf(id,i):null, act=(activeBlank===i&&v===null&&!S.fin);
+      const b=`<button class="blank${v!==null?' f':''}${ok===true?' ok':''}${ok===false?' bad':''}${act?' active':''}" data-blank="${i}">${v!==null?W[v]:'&nbsp;'}</button>`;
+      h+=`<div class="item"><div class="t"><span class="no">${i+1}</span>${tr(it.pre)}${b}${S.fin&&ok===false?`<button class="blank ok">${it.opts[it.c]}</button>`:''}${tr(it.post)}</div></div>`;
+    } else {
+      const ok=S.fin?okOf(id,i):null;
+      const label=it.raw?`<div class="t">${blankify(tr(it.t.replace('____','@@B@@')),id,i,it)}</div>`:`<div class="t${it.n0?' n0':''}">${it.n0?'':`<span class="no">${i+1}</span>`}${blankify(tr(it.t.replace('____','@@B@@')),id,i,it)}</div>`;
+      h+=`<div class="item">${label}${chipsHtml(id,i,it)}${S.fin&&id==='my'&&ok===false?hintMy(i):''}</div>`;
+    }
+  });
+  const idx=IDS.indexOf(id);
+  h+=`<div class="nav"><button class="btn" data-nav="-1" ${idx===0?'disabled':''}><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button class="btn main" data-nav="1">${idx===IDS.length-1?'🏁':'<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg>'}</button></div>`;
+  return h;
+}
+
+/* results */
+function renderRes(){
+  if(!allDone()){
+    const miss=[];if(!quizDone())miss.push('Quiz');IDS.filter(id=>!done(id)).forEach(id=>miss.push(T[id].n));
+    return `<div class="center"><div class="lockbig">🔒</div><p>Still to do: <b>${miss.join(', ')}</b></p></div>`;
+  }
+  const [p,m]=total(),pct=Math.round(p/m*100);
+  const msg=pct>=90?'Excellent! 🌟':pct>=70?'Great job!':pct>=50?'Good try!':'Keep going!';
+  return `<div class="center">
+  <div class="ring" style="background:conic-gradient(var(--or) ${pct*3.6}deg,#e6eef6 0)"><div><b>${p}/${m}</b><small>${pct}%</small></div></div>
+  <p class="msg">${msg}</p>
+  <div class="rows">${IDS.map(id=>{const s=score(id);return `<div class="row"><span class="nb2">${T[id].n}</span><span class="nm"></span><span class="pt">${s[0]}/${s[1]}</span><button data-go="${id}">Review</button></div>`}).join('')}</div>
+</div>`;
+}
+
+function renderPanel(){ $panel.innerHTML=cur==='res'?renderRes():renderTask(cur); }
+function gate(){$tabs.classList.toggle('gone',!S.go);$panel.classList.toggle('gone',!S.go)}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#gobtn'))return;
+  S.go=true;save();gate();renderQuiz();renderTabs();renderPanel();$tabs.scrollIntoView({behavior:'smooth',block:'start'});
+});
+function render(){gate();renderQuiz();renderProg();renderTabs();renderPanel()}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function go(id){
+  if(id==='text'){document.getElementById('text').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(id==='res'&&!allDone()){
+    if(!quizDone()){go('text');toast('Answer the quiz first');return}
+    const nx=IDS.find(x=>!done(x)); toast('Not finished yet'); go(nx); return;
+  }
+  cur=id;
+  if(id==='res'&&!S.fin){S.fin=true;save();renderQuiz()}
+  renderTabs();renderPanel();$panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setAns(i,v){ if(S.fin)return; S.a[cur][i]=v;save();renderPanel();renderTabs();renderProg(); }
+$tabs.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$panel.addEventListener('click',e=>{
+  const bl=e.target.closest('[data-blank]');
+  if(bl){ if(S.fin)return; const i=+bl.dataset.blank; if(S.a.words[i]!==null)S.a.words[i]=null; activeBlank=i; save();renderPanel();renderTabs();return }
+  const wd=e.target.closest('[data-w]');
+  if(wd){ if(S.fin)return; const j=+wd.dataset.w; if(S.a.words.includes(j))return;
+    const i=(activeBlank!==null&&S.a.words[activeBlank]===null)?activeBlank:S.a.words.indexOf(null); if(i<0)return;
+    S.a.words[i]=j; activeBlank=null; save();renderPanel();renderTabs();return }
+  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return}
+  const n=e.target.closest('[data-nav]');
+  if(n){const idx=IDS.indexOf(cur)+ +n.dataset.nav; go(idx>=IDS.length?'res':IDS[idx]);return}
+  const a=e.target.closest('[data-act]');
+  if(a){
+    const act=a.dataset.act;
+    return;
+  }
+  const o=e.target.closest('[data-o]'); if(o)setAns(+o.dataset.i,+o.dataset.o);
+});
+$panel.addEventListener('change',e=>{const s=e.target.closest('select[data-i]'); if(s)setAns(+s.dataset.i,s.value===''?null:+s.value)});
+
+const $intro=document.getElementById('intro');
+if(S.fin)S.go=true;
+if(S.seen||S.fin)$intro.remove();
+else{document.body.style.overflow='hidden';
+ document.getElementById('introok').onclick=()=>{S.seen=true;save();document.body.style.overflow='';$intro.classList.add('hide');setTimeout(()=>$intro.remove(),400)}}
+const $tip=document.getElementById('tip');
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(!w){$tip.classList.remove('on');return}
+  $tip.textContent=w.dataset.ru;$tip.classList.add('on');
+  const r=w.getBoundingClientRect(),tw=$tip.offsetWidth;
+  let x=Math.max(8,Math.min(innerWidth-tw-8,r.left+r.width/2-tw/2));
+  let y=r.top-$tip.offsetHeight-8; if(y<8)y=r.bottom+8;
+  $tip.style.left=x+'px';$tip.style.top=y+'px';
+  clearTimeout($tip.t);$tip.t=setTimeout(()=>$tip.classList.remove('on'),3000);
+});
+render();
+</script>
+</body>
+</html>
